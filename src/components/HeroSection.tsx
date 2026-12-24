@@ -125,7 +125,16 @@ export default function HeroSection({ copyrightYear }: { copyrightYear: string }
 
       <div className="hero-stage">
         <section className="intro font-inter">
-          <div className="eyebrow"><span aria-hidden="true">✦</span> Independent video editor</div>
+          <a className="eyebrow" href="#work">
+            <span>Video editor with good taste</span>
+            <span aria-hidden="true" className="h-3.5 w-px bg-white/20" />
+            <span className="inline-flex items-center gap-0.5 font-medium text-white">
+              View work
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none">
+                <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 18a30.6 30.6 0 0 0 5.817-5.49.8.8 0 0 0 0-1.02A30.6 30.6 0 0 0 9 6" />
+              </svg>
+            </span>
+          </a>
           <h1 className="max-w-5xl text-[clamp(1.5rem,2.5vw,2.25rem)] mt-8 leading-tight tracking-tight text-balance mx-auto animate-hero-lead">
             <span className="text-foreground">
               Edits worth{" "}
