@@ -1,0 +1,114 @@
+"use client";
+
+import { useRef, useState } from "react";
+import PortfolioSections from "./PortfolioSections";
+import ContactBento from "./ContactBento";
+import Reel from "./Reel";
+
+const email = "hello@aceedits.studio";
+
+function Arrow() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 12.5 12 4M4 4h8v8" />
+    </svg>
+  );
+}
+
+function ThemeSwitch() {
+  function toggle() {
+    const root = document.documentElement;
+    const theme = root.dataset.theme === "dither" ? "original" : "dither";
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem("ace-theme", theme);
+    } catch {
+      // The control still works when the browser blocks local storage.
+    }
+  }
+  return (
+    <button className="theme-switch" onClick={toggle} title="Switch theme">
+      <span className="theme-disc" aria-hidden="true" />
+      <span className="sr-only theme-dither">Switch to blue dither theme</span>
+      <span className="sr-only theme-original">Switch to original theme</span>
+    </button>
+  );
+}
+
+export default function HeroSection() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function watch() {
+    document.getElementById("reel")?.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+    video.current?.play().catch(() => video.current?.focus());
+  }
+
+  return (
+    <div className="portfolio" id="top">
+      <header onKeyDown={event => {
+        if (event.key === "Escape") setMenuOpen(false);
+      }} onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+      }} onClick={event => {
+        if ((event.target as Element).closest("a")) setMenuOpen(false);
+      }}>
+        <a className="brand" href="#top">
+          <svg aria-hidden="true" width="38" height="30" viewBox="0 0 38 30" fill="currentColor">
+            <path d="M0 28 15 2h8L8 28z" />
+            <path d="M12 28l13-22 13 22h-9l-4-8-4.6 8Z" />
+          </svg>
+          Ace Edits
+        </a>
+        <button className="nav-toggle" aria-expanded={menuOpen} aria-label={menuOpen ? "Close menu" : "Menu"} aria-controls="links" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+        <nav aria-label="Main" id="links" className={menuOpen ? "expanded" : ""}>
+          <a href="#reel">Showreel</a>
+          <a href="#work">Top edits</a>
+          <a href="#process">Process</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+        </nav>
+        <ThemeSwitch />
+        <a className="contact" href="#contact">Let’s talk <Arrow /></a>
+      </header>
+
+      <div className="hero-stage">
+        <section className="intro font-inter">
+          <div className="eyebrow"><span aria-hidden="true">✦</span> Independent video editor</div>
+          <h1 className="max-w-5xl text-[clamp(1.5rem,2.5vw,2.25rem)] mt-8 leading-tight tracking-tight text-balance mx-auto animate-hero-lead">
+            <span className="text-foreground">
+              Edits worth{" "}
+              <span className="cut-highlight">watching twice.<i aria-hidden="true" /></span>
+            </span>
+          </h1>
+          <p className="mt-3 text-balance text-sm sm:text-base tracking-tight text-muted-foreground animate-hero-lead">
+            I edit brand films and ads, from the first cut to the final mix.
+          </p>
+          <div className="actions animate-hero-cta">
+            <button onClick={watch}>
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3q0-2 2-1l12 7q2 1 0 2L6 18q-2 1-2-1Z" /></svg>
+              Watch showreel
+              <span className="reel-length" aria-label="18 seconds">0:18</span>
+            </button>
+            <a href="#contact">Start a project <Arrow /></a>
+          </div>
+        </section>
+        <Reel video={video} />
+      </div>
+
+      <PortfolioSections />
+      <ContactBento />
+      <footer>
+        <div>
+          <h2>Tell me about your project</h2>
+          <p>Email me what you’re making, where it will run, and when you need it. If you have a rough cut or a reference, include a link.</p>
+        </div>
+        <a href={`mailto:${email}`}>{email} <Arrow /></a>
+      </footer>
+    </div>
+  );
+}

@@ -1,0 +1,54 @@
+#contact {
+  margin-inline: calc(-1 * var(--gutter));
+  background: #f5f5f5;
+  color: #171717;
+  scroll-margin-top: 0;
+}
+.contact-caption { display: grid; gap: 8px; padding: 24px; font-size: 14px; line-height: 20px; }
+.contact-caption h3 { font-weight: 600; }
+.contact-caption p { max-width: 36ch; text-wrap: balance; color: #525252; }
+.auth-fade { margin: auto 32px 32px; }
+.auth-sheet { padding: 0 24px; font-size: 8px; line-height: 12px; }
+.auth-logo,.auth-submit,.auth-providers span,.auth-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.auth-logo { font-weight: 600; font-size: 12px; margin-bottom: 24px; }
+.auth-field,.auth-providers span { border-radius: 5px; box-shadow: 0 0 0 1px #0002,0 1px 3px #0001; }
+.auth-field { margin: 5px 0 10px; padding: 8px; color: #888; }
+.auth-submit { padding: 8px; border-radius: 6px; margin-top: 12px; font-weight: 600; background: linear-gradient(#444,#000); color: white; box-shadow: 0 2px 8px #0003; }
+.auth-divider { color: #888; margin: 11px 0; gap: 8px; }
+.auth-divider::after,.auth-divider::before { content: ""; height: 1px; background: #ddd; flex: 1; }
+.auth-providers { display: flex; gap: 8px; }
+.auth-providers span { flex: 1; padding: 6px; }
+.auth-providers b { font-size: 11px; color: #3979ea; }
+.auth-signup { text-align: center; margin-top: 10px; color: #777; }
+.contact-world {
+  position: relative;
+  margin: auto 0;
+  aspect-ratio: 2;
+  background: url(/contact-map.svg) center / contain no-repeat;
+  mask-image: radial-gradient(ellipse 74% 75%, black 52%, transparent);
+}
+.contact-world span {
+  position:absolute;
+  top: 28%;
+  left: 24%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 4px;
+  background: white;
+  padding: 4px;
+  box-shadow: 0 2px 5px #0002;
+  transform: rotate(-45deg);
+  transition: translate 250ms var(--ease-out);
+}
+.contact-world span:nth-child(2) { top: 20%; left: 52%; }
+.contact-world span:last-child { top: 36%; left: 74%; }
+.contact-world img { width: 26px; height: 26px; object-fit: cover; border-radius: 50%; transform: rotate(45deg); }
+.contact-world span:hover { translate: 0 -6px; }
+@media(max-width: 767px) {
+  .auth-fade { margin: 12px 16px 32px; }
+}
