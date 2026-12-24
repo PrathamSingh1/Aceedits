@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import PortfolioSections from "./PortfolioSections";
+import BrandMark from "./BrandMark";
 import ContactBento from "./ContactBento";
 import Reel from "./Reel";
 import useSmoothScroll from "./useSmoothScroll";
@@ -11,10 +12,7 @@ const email = "prathamjii36@gmail.com";
 function Brand() {
   return (
     <a className="brand" href="#top">
-      <svg aria-hidden="true" width="38" height="30" viewBox="0 0 38 30" fill="currentColor">
-        <path d="M0 28 15 2h8L8 28z" />
-        <path d="M12 28l13-22 13 22h-9l-4-8-4.6 8Z" />
-      </svg>
+      <BrandMark />
       Ace Edits
     </a>
   );
@@ -54,7 +52,7 @@ function Footer({ year }: { year: string }) {
       </div>
       <div className="footer-timeline" aria-hidden="true">
         <div className="timeline-soft" />
-        <p className="bg-gradient-to-b from-neutral-50 to-neutral-200 bg-clip-text text-center text-5xl font-bold text-transparent md:text-9xl lg:text-[12rem] xl:text-[13rem]">
+        <p className="bg-linear-to-b from-white from-15% to-neutral-400 to-90% bg-clip-text text-center text-5xl font-bold text-transparent md:text-9xl lg:text-[12rem] xl:text-[13rem]">
           Ace Edits
         </p>
       </div>
@@ -73,7 +71,7 @@ function Arrow() {
 function ThemeSwitch() {
   function toggle() {
     const root = document.documentElement;
-    const theme = root.dataset.theme === "dither" ? "original" : "dither";
+    const theme = root.dataset.theme === "dither" ? "dark" : "dither";
     root.dataset.theme = theme;
     try {
       localStorage.setItem("ace-theme", theme);
@@ -85,7 +83,7 @@ function ThemeSwitch() {
     <button className="theme-switch" onClick={toggle} title="Switch theme">
       <span className="theme-disc" aria-hidden="true" />
       <span className="sr-only theme-dither">Switch to blue dither theme</span>
-      <span className="sr-only theme-original">Switch to original theme</span>
+      <span className="sr-only theme-dark">Switch to dark mode</span>
     </button>
   );
 }

@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import Image from "next/image";
 import WorldClocks from "./WorldClocks";
+import BrandMark from "./BrandMark";
 import "./sections.css";
 import "./workflow.css";
 
@@ -222,7 +223,7 @@ function ProcessArt({ step }: { step: number }) {
         <div className="brief-chat">
           {messages.map((message, index) => (
             <div key={message}>
-              <Avatar id={index % 2 ? "manu" : "1"} />
+              {index % 2 ? <BrandMark /> : <Avatar id="1" />}
               <span>{message}</span>
             </div>
           ))}
@@ -231,7 +232,9 @@ function ProcessArt({ step }: { step: number }) {
       {step === 1 && (
         <div className="transfer">
           <div className="folder">
-            {["1", "8", "2"].map(id => <Avatar key={id} id={id} />)}
+            {[0, 1, 2].map(index => (
+              <Image key={index} src="/workflow-doc.svg" alt="" width={32} height={40} />
+            ))}
           </div>
           <div className="transfer-beams"><i /><i /><i /></div>
           <div className="drive"><i /><i /><i /></div>
@@ -246,7 +249,7 @@ function ProcessArt({ step }: { step: number }) {
               <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                 <path d="M2 3Q2 1 4 2L16 6Q18 7 15 8L12 9L16 13Q17 14 14 16L9 12L8 15Q7 18 6 16Z" />
               </svg>
-              <span><Avatar id={index ? "manu" : "1"} />{name}</span>
+              <span>{index ? <BrandMark /> : <Avatar id="1" />}{name}</span>
             </div>
           ))}
         </div>

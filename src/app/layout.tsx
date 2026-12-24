@@ -17,12 +17,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" data-theme="dither" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `
           try {
-            if (localStorage.getItem("ace-theme") === "dither") {
-              document.documentElement.dataset.theme = "dither";
+            const theme = localStorage.getItem("ace-theme");
+            if (theme === "dark" || theme === "original") {
+              document.documentElement.dataset.theme = "dark";
             }
           } catch {}
         ` }} />
