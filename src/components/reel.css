@@ -290,6 +290,10 @@
 @media (max-width: 740px) {
   #reel { width: 98vw; margin-inline: calc(50% - 49vw); }
   .laptop { perspective: 420cqw; }
+  .reel-controls { margin-top: 20px; }
+  .reel-controls button { min-width: 44px; min-height: 44px; }
+  .sequences::before { left: 8px; }
+  .sequences:has(button:last-child[aria-pressed=true])::before { transform: translateX(44px); }
   .hint, .open-lid { font-size: .8125rem; margin-inline: auto; max-width: 80%; }
 }
 @media (prefers-reduced-motion: reduce) {

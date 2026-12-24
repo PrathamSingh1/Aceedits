@@ -66,7 +66,7 @@
   border-top: 1px solid #f5f5f5;
 }
 .site-footer .brand { color: #111; font-size: 14px; font-weight: 500; gap: 8px; padding: 4px 8px; }
-.site-footer .brand svg { color: white; width: 30px; height: 30px; }
+.site-footer .brand-mark { width: 30px; height: 30px; }
 .site-footer a { transition: color 150ms; }
 .site-footer a:hover { color: #171717; }
 .footer-timeline {
@@ -149,15 +149,8 @@
   font-weight: 600;
   letter-spacing: -.045em;
 }
-.brand-mark {
-  color: white;
-  width: 24px;
-  height: 24px;
-  padding: 4px 3px;
-  background: linear-gradient(#9cd9e2, #4e97ac 42%, #17445e);
-  box-shadow: inset 0 1px 2px #ffffffde;
-  border-radius: 7px;
-}
+.brand-mark { width: 24px; height: 24px; flex: none; object-fit: contain; }
+header .brand-mark, [data-theme="dark"] .site-footer .brand-mark { filter: invert(1); }
 nav { gap: 16px; font-size: 14px; font-weight: 500; color: #aaa; white-space: nowrap; }
 .nav-toggle { display: none; }
 nav a { display: flex; gap: 6px; align-items: center; padding-block: 10px; transition: color 160ms; }
@@ -261,7 +254,7 @@ nav a { display: flex; gap: 6px; align-items: center; padding-block: 10px; trans
   100% { transform: translateX(45%) scale(.45, 1.2); opacity: 0; }
 }
 @media (max-width: 360px) {
-  .eyebrow { gap: 7px; padding-inline: 9px; }
+  .eyebrow { gap: 7px; padding-inline: 9px; font-size: 12px; }
 }
 .cut-highlight {
   position: relative;
@@ -308,14 +301,6 @@ nav a { display: flex; gap: 6px; align-items: center; padding-block: 10px; trans
   transition: transform 200ms var(--ease-out);
 }
 [data-theme="dither"] .theme-disc { transform: rotate(180deg); }
-.process-art .brand-mark {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  padding: 3px;
-  border-radius: 50%;
-}
-[data-theme="dither"] .brand-mark { background: linear-gradient(#9ce2ff, #137bff 48%, #0034a1); }
 [data-theme="dither"] .intro .text-muted-foreground { color: #bbc7db; }
 [data-theme="dither"] .hour-mark, [data-theme="dither"] .hand path + path { stroke: #237cec; }
 .intro .text-foreground { color: white; }
@@ -350,9 +335,13 @@ h2 { font-size: clamp(1.6rem, 2.5vw, 2rem); line-height: 1.2; letter-spacing: -.
 @media (max-width: 980px) {
   .portfolio header { max-width: 350px; padding: 7px 9px; font-size: .875rem; white-space: nowrap; }
   nav { display: none; }
-  .nav-toggle { display: grid; place-items: center; color: #cacaca; min-width: 40px; height: 36px; font-size: .875rem; cursor: pointer; }
-  .theme-switch { width: 34px; height: 34px; }
+  .nav-toggle { display: grid; place-items: center; color: #cacaca; min-width: 44px; height: 44px; font-size: .875rem; cursor: pointer; }
+  .theme-switch { width: 44px; height: 44px; }
+  .portfolio header .contact { min-height: 40px; }
+  nav.expanded a { min-height: 44px; }
   nav.expanded {
+    max-height: calc(100dvh - 58px);
+    overflow-y: auto;
     position: absolute;
     inset: calc(100% - 1px) 0 auto;
     display: grid;
@@ -366,17 +355,21 @@ h2 { font-size: clamp(1.6rem, 2.5vw, 2rem); line-height: 1.2; letter-spacing: -.
 }
 @media (max-width: 740px) {
   [data-theme="dither"] .portfolio { --sky-height: 900px; }
-  .intro { margin: 56px auto 48px; }
+  .intro { margin: clamp(36px, 6svh, 56px) auto 40px; }
+  .intro p { max-width: 36ch; margin-inline: auto; }
   .actions { margin-top: 22px; }
-  .actions > * { font-size: clamp(.8rem, 3.65vw, .95rem); padding: 10px 2.8vw; gap: 5px; }
+  .actions > * { min-height: 44px; font-size: clamp(.8rem, 3.65vw, .95rem); padding: 10px 2.8vw; gap: 5px; }
   .actions svg { width: 14px; }
   .studio-info { gap: 28px; padding: 32px 0; }
+  .site-footer ul a { display: grid; align-items: center; min-height: 44px; }
+  .footer-timeline p { font-size: 16vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio *, .portfolio *::before, .portfolio *::after { animation: none; transition: none; }
 }
 @media (max-width: 365px) {
-  .portfolio header { margin-inline: -6px; padding-inline: 7px; }
+  .portfolio header { margin-inline: -12px; padding-inline: 7px; }
+  .contact svg { display: none; }
   .brand { gap: 4px; }
   .contact { padding-inline: 7px; }
 }

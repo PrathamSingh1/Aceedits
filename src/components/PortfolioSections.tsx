@@ -69,7 +69,7 @@ function TopEdits() {
       <div className="work-content">
         <h2 id="work-title">Hall of Frame</h2>
         <p className="section-note">Top edits in portrait and widescreen.</p>
-        <div className="mx-auto grid grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-2">
+        <div className="mx-auto grid grid-cols-2 gap-3 md:grid-cols-3 md:grid-rows-2 md:gap-4">
           {edits.map(({ title, poster, href }) => (
             <a
               key={poster}
@@ -78,7 +78,7 @@ function TopEdits() {
               onClick={(event) => {
                 if (href.startsWith("#")) event.preventDefault();
               }}
-              className="edit-preview overflow-hidden rounded-2xl shadow-sm ring-1 shadow-black/10 ring-black/10 odd:md:row-span-2"
+              className="edit-preview overflow-hidden rounded-2xl shadow-sm ring-1 shadow-black/10 ring-black/10 odd:max-md:row-start-1 even:max-md:col-span-2 odd:md:row-span-2"
             >
               <Image
                 src={"/preview-" + poster + ".jpg"}
@@ -223,7 +223,7 @@ function ProcessArt({ step }: { step: number }) {
         <div className="brief-chat">
           {messages.map((message, index) => (
             <div key={message}>
-              {index % 2 ? <BrandMark /> : <Avatar id="1" />}
+              {index % 2 ? <BrandMark avatar /> : <Avatar id="1" />}
               <span>{message}</span>
             </div>
           ))}
@@ -249,7 +249,7 @@ function ProcessArt({ step }: { step: number }) {
               <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                 <path d="M2 3Q2 1 4 2L16 6Q18 7 15 8L12 9L16 13Q17 14 14 16L9 12L8 15Q7 18 6 16Z" />
               </svg>
-              <span>{index ? <BrandMark /> : <Avatar id="1" />}{name}</span>
+              <span>{index ? <BrandMark avatar /> : <Avatar id="1" />}{name}</span>
             </div>
           ))}
         </div>

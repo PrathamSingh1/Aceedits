@@ -20,10 +20,10 @@ function Brand() {
 
 function Footer({ year }: { year: string }) {
   return (
-    <footer className="site-footer bg-white px-8 pt-20 text-sm text-neutral-500">
+    <footer className="site-footer bg-white px-8 pt-10 text-sm text-neutral-500 sm:pt-20">
       <div className="mx-auto flex max-w-7xl flex-col items-center md:px-8">
         <Brand />
-        <ul className="mt-4 flex flex-col gap-4 text-center text-neutral-600 sm:flex-row">
+        <ul className="mt-4 flex flex-wrap justify-center gap-x-4 text-center text-neutral-600">
           <li><a href="#reel">Showreel</a></li>
           <li><a href="#work">Top edits</a></li>
           <li><a href="#process">Process</a></li>
@@ -33,7 +33,7 @@ function Footer({ year }: { year: string }) {
           <li><a href="#contact">Contact</a></li>
         </ul>
         <div className="footer-divider" aria-hidden="true" />
-        <div className="flex w-full flex-col items-center justify-between gap-8 sm:flex-row">
+        <div className="flex w-full flex-wrap items-center justify-between gap-4">
           <p>© {year} Ace Edits</p>
           <div className="flex gap-4">
             <a href={`mailto:${email}`} aria-label="Email Ace Edits" title={email}>
