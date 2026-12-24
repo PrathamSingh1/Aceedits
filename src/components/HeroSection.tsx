@@ -53,6 +53,7 @@ function Footer({ year }: { year: string }) {
         </div>
       </div>
       <div className="footer-timeline" aria-hidden="true">
+        <div className="timeline-soft" />
         <p className="bg-gradient-to-b from-neutral-50 to-neutral-200 bg-clip-text text-center text-5xl font-bold text-transparent md:text-9xl lg:text-[12rem] xl:text-[13rem]">
           Ace Edits
         </p>

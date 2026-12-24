@@ -75,22 +75,31 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin: 5rem -2rem 0;
-  padding: clamp(4rem, 6vw, 6rem) 0;
+  margin: 1rem -2rem 0;
+  padding: clamp(9rem, 14vw, 15rem) 0 clamp(4rem, 6vw, 6rem);
   background: #08090b;
+  mask-image: radial-gradient(ellipse 125% 100% at 50% 100%,
+    black 43%, rgb(0 0 0 / 98%) 49%, rgb(0 0 0 / 90%) 56%,
+    rgb(0 0 0 / 74%) 64%, rgb(0 0 0 / 50%) 72%,
+    rgb(0 0 0 / 26%) 80%, rgb(0 0 0 / 10%) 88%,
+    rgb(0 0 0 / 2%) 95%, transparent);
 }
-.footer-timeline::before, .footer-timeline::after {
+.footer-timeline::before, .footer-timeline::after, .timeline-soft {
   content: "";
   position: absolute;
   inset: -18px;
   z-index: -1;
   background: url(/timeline.png) center 42% / cover no-repeat;
 }
-.footer-timeline::before { filter: brightness(.32) blur(12px); }
+.footer-timeline::before { filter: brightness(.38) blur(20px); }
+.timeline-soft {
+  filter: brightness(.42) blur(5px);
+  mask-image: linear-gradient(transparent 10%, black 46% 68%, transparent 96%);
+}
 .footer-timeline::after {
   filter: brightness(.48);
   mask-image:
-    linear-gradient(to top, transparent 4%, black 78%),
+    linear-gradient(transparent 20%, black 49% 55%, transparent 80%),
     linear-gradient(to right, transparent, black 26% 74%, transparent);
   mask-composite: intersect;
 }
