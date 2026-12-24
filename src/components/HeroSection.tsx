@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import PortfolioSections from "./PortfolioSections";
 import ContactBento from "./ContactBento";
 import Reel from "./Reel";
 
-const email = "hello@aceedits.studio";
+const email = "prathamjii36@gmail.com";
 
 function Arrow() {
   return (
@@ -101,7 +101,7 @@ export default function HeroSection() {
       </div>
 
       <PortfolioSections />
-      <ContactBento />
+      <ContactBento email={email} />
       <footer>
         <div>
           <h2>Tell me about your project</h2>
