@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import PortfolioSections from "./PortfolioSections";
 import ContactBento from "./ContactBento";
 import Reel from "./Reel";
+import useSmoothScroll from "./useSmoothScroll";
 
 const email = "prathamjii36@gmail.com";
 
@@ -91,16 +92,15 @@ function ThemeSwitch() {
 export default function HeroSection({ copyrightYear }: { copyrightYear: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { followAnchor, scrollToReel } = useSmoothScroll();
 
   function watch() {
-    document.getElementById("reel")?.scrollIntoView({
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-    });
+    scrollToReel();
     video.current?.play().catch(() => video.current?.focus());
   }
 
   return (
-    <div className="portfolio" id="top">
+    <div className="portfolio" id="top" onClick={followAnchor}>
       <header onKeyDown={event => {
         if (event.key === "Escape") setMenuOpen(false);
       }} onBlur={event => {
@@ -153,7 +153,7 @@ export default function HeroSection({ copyrightYear }: { copyrightYear: string }
             <a href="#contact">Start a project <Arrow /></a>
           </div>
         </section>
-        <Reel video={video} />
+        <Reel video={video} scrollToReel={scrollToReel} />
       </div>
 
       <PortfolioSections />

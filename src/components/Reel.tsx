@@ -122,7 +122,7 @@ function useLid() {
   return stage;
 }
 
-export default function Reel({ video }: { video: React.RefObject<HTMLVideoElement | null> }) {
+export default function Reel({ video, scrollToReel }: { video: React.RefObject<HTMLVideoElement | null>; scrollToReel: () => void }) {
   const stage = useLid();
   const [wide, setWide] = useState(false);
   const [active, setActive] = useState(false);
@@ -136,9 +136,7 @@ export default function Reel({ video }: { video: React.RefObject<HTMLVideoElemen
       return;
     }
     if (stage.current?.hasAttribute("data-folded")) {
-      stage.current.scrollIntoView({
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      });
+      scrollToReel();
     }
     player.play().catch(() => { player.controls = true; });
   }
