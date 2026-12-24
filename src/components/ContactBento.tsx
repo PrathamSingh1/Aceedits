@@ -18,7 +18,11 @@ export default function ContactBento({ email }: { email: string }) {
   return (
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact Us</h2>
-      <p className="section-note">Tell me what you’re filming and when you need the final cut.</p>
+      <p className="section-note">
+        Email me what you’re making, where it will run, and when you need it.
+        <br />
+        If you have a rough cut or a reference, include a link.
+      </p>
       <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 px-4 md:grid-cols-2">
         <div className={card + " contact-location"}>
           <h3>Based in India</h3>

@@ -7,6 +7,59 @@ import Reel from "./Reel";
 
 const email = "prathamjii36@gmail.com";
 
+function Brand() {
+  return (
+    <a className="brand" href="#top">
+      <svg aria-hidden="true" width="38" height="30" viewBox="0 0 38 30" fill="currentColor">
+        <path d="M0 28 15 2h8L8 28z" />
+        <path d="M12 28l13-22 13 22h-9l-4-8-4.6 8Z" />
+      </svg>
+      Ace Edits
+    </a>
+  );
+}
+
+function Footer({ year }: { year: string }) {
+  return (
+    <footer className="site-footer bg-white px-8 pt-20 text-sm text-neutral-500">
+      <div className="mx-auto flex max-w-7xl flex-col items-center md:px-8">
+        <Brand />
+        <ul className="mt-4 flex flex-col gap-4 text-center text-neutral-600 sm:flex-row">
+          <li><a href="#reel">Showreel</a></li>
+          <li><a href="#work">Top edits</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div className="footer-divider" aria-hidden="true" />
+        <div className="flex w-full flex-col items-center justify-between gap-8 sm:flex-row">
+          <p>© {year} Ace Edits</p>
+          <div className="flex gap-4">
+            <a href={`mailto:${email}`} aria-label="Email Ace Edits" title={email}>
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
+            </a>
+            <a href="#top" aria-label="Back to top" title="Back to top">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 20V4m-7 7 7-7 7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className="footer-timeline" aria-hidden="true">
+        <p className="bg-gradient-to-b from-neutral-50 to-neutral-200 bg-clip-text text-center text-5xl font-bold text-transparent md:text-9xl lg:text-[12rem] xl:text-[13rem]">
+          Ace Edits
+        </p>
+      </div>
+    </footer>
+  );
+}
+
 function Arrow() {
   return (
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -35,7 +88,7 @@ function ThemeSwitch() {
   );
 }
 
-export default function HeroSection() {
+export default function HeroSection({ copyrightYear }: { copyrightYear: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -55,13 +108,7 @@ export default function HeroSection() {
       }} onClick={event => {
         if ((event.target as Element).closest("a")) setMenuOpen(false);
       }}>
-        <a className="brand" href="#top">
-          <svg aria-hidden="true" width="38" height="30" viewBox="0 0 38 30" fill="currentColor">
-            <path d="M0 28 15 2h8L8 28z" />
-            <path d="M12 28l13-22 13 22h-9l-4-8-4.6 8Z" />
-          </svg>
-          Ace Edits
-        </a>
+        <Brand />
         <button className="nav-toggle" aria-expanded={menuOpen} aria-label={menuOpen ? "Close menu" : "Menu"} aria-controls="links" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? "Close" : "Menu"}
         </button>
@@ -102,13 +149,7 @@ export default function HeroSection() {
 
       <PortfolioSections />
       <ContactBento email={email} />
-      <footer>
-        <div>
-          <h2>Tell me about your project</h2>
-          <p>Email me what you’re making, where it will run, and when you need it. If you have a rough cut or a reference, include a link.</p>
-        </div>
-        <a href={`mailto:${email}`}>{email} <Arrow /></a>
-      </footer>
+      <Footer year={copyrightYear} />
     </div>
   );
 }
