@@ -79,15 +79,20 @@
 }
 .service:nth-child(2) .card-art img { object-fit: contain; }
 .service:last-child .card-art {
-  margin: 0 24px 20px;
+  flex: none;
+  width: min(calc(100% - 48px), 400px);
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  margin: auto auto 16px;
   border-radius: 9px;
-  background: #19191b;
 }
-.service:last-child .card-art img { object-fit: contain; }
+@media (min-width: 48rem) {
+  .service:last-child .card-copy { padding-block: 16px 12px; }
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card-art { transition: transform 350ms var(--ease-out); transform-origin: left top; }
-  .service:not(:last-child):hover .card-art { transform: translateY(-5px) scale(1.04); }
-  .service:first-child .card-art { transform-origin: center; }
+  .service:hover .card-art { transform: translateY(-5px) scale(1.04); }
+  .service:first-child .card-art, .service:last-child .card-art { transform-origin: center; }
 }
 .card-copy { display: flex; flex-direction: column; padding: 24px; }
 .card-copy p { color: #525252; max-width: 40ch; margin-inline: auto; letter-spacing: -.02em; }

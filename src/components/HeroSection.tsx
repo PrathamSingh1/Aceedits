@@ -8,6 +8,18 @@ import Reel from "./Reel";
 import useSmoothScroll from "./useSmoothScroll";
 
 const email = "prathamjii36@gmail.com";
+const lead = "Edits worth ";
+const highlight = "watching twice.";
+
+function revealLetters(text: string, offset = 0) {
+  return Array.from(text, (letter, index) =>
+    letter === " " ? letter : (
+      <span key={index} className="hero-letter" style={{ animationDelay: `${(offset + index) * 50}ms` }}>
+        {letter}
+      </span>
+    )
+  );
+}
 
 function Brand() {
   return (
@@ -134,10 +146,10 @@ export default function HeroSection({ copyrightYear }: { copyrightYear: string }
               </svg>
             </span>
           </a>
-          <h1 className="max-w-5xl text-[clamp(1.5rem,2.5vw,2.25rem)] mt-8 leading-tight tracking-tight text-balance mx-auto animate-hero-lead">
-            <span className="text-foreground">
-              Edits worth{" "}
-              <span className="cut-highlight">watching twice.<i aria-hidden="true" /></span>
+          <h1 aria-label={lead + highlight} className="max-w-5xl text-[clamp(1.5rem,2.5vw,2.25rem)] mt-8 leading-tight tracking-tight text-balance mx-auto">
+            <span className="text-foreground" aria-hidden="true">
+              {revealLetters(lead)}
+              <span className="cut-highlight">{revealLetters(highlight, lead.length)}<i /></span>
             </span>
           </h1>
           <p className="mt-3 text-balance text-sm sm:text-base tracking-tight text-muted-foreground animate-hero-lead">

@@ -116,6 +116,7 @@
 }
 
 .portfolio header {
+  --nav-glass: rgb(0 0 0 / 78%);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -124,7 +125,8 @@
   margin: auto;
   padding: 8px 10px;
   border-radius: 0 0 18px 18px;
-  background: black;
+  background: var(--nav-glass);
+  backdrop-filter: blur(20px);
   color: white;
   font-size: 1rem;
   font-weight: 550;
@@ -138,7 +140,7 @@
   height: 24px;
   top: 0;
   right: 100%;
-  background: radial-gradient(circle at left bottom, transparent 69%, black 71%);
+  background: radial-gradient(circle at left bottom, transparent 69%, var(--nav-glass) 71%);
 }
 .portfolio header::after { left: 100%; transform: scaleX(-1); }
 .portfolio [id] { scroll-margin-top: 86px; }
@@ -256,6 +258,14 @@ nav a { display: flex; gap: 6px; align-items: center; padding-block: 10px; trans
 @media (max-width: 360px) {
   .eyebrow { gap: 7px; padding-inline: 9px; font-size: 12px; }
 }
+@keyframes hero-letter-reveal {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-letter { animation: hero-letter-reveal 600ms var(--ease-out) backwards; }
+  .cut-highlight { animation: hero-fade 600ms var(--ease-out) 500ms backwards; }
+}
 .cut-highlight {
   position: relative;
   white-space: nowrap;
@@ -283,9 +293,7 @@ nav a { display: flex; gap: 6px; align-items: center; padding-block: 10px; trans
   border-radius: 11px;
   color: #aaa;
   cursor: pointer;
-  transition: transform 150ms, color 150ms;
 }
-.theme-switch:active { transform: scale(.95); }
 .theme-dark, [data-theme="dither"] .theme-dither { display: none; }
 [data-theme="dither"] .theme-dark { display: block; }
 [data-theme="dither"] .portfolio {
@@ -297,10 +305,9 @@ nav a { display: flex; gap: 6px; align-items: center; padding-block: 10px; trans
   height: 14px;
   border: 1px solid currentColor;
   border-radius: 50%;
-  background: linear-gradient(to right, currentColor 50%, transparent 50%);
-  transition: transform 200ms var(--ease-out);
+  background: linear-gradient(var(--disc-direction, to right), currentColor 50%, transparent 50%);
 }
-[data-theme="dither"] .theme-disc { transform: rotate(180deg); }
+[data-theme="dither"] .theme-disc { --disc-direction: to left; }
 [data-theme="dither"] .intro .text-muted-foreground { color: #bbc7db; }
 [data-theme="dither"] .hour-mark, [data-theme="dither"] .hand path + path { stroke: #237cec; }
 .intro .text-foreground { color: white; }
@@ -347,7 +354,8 @@ h2 { font-size: clamp(1.6rem, 2.5vw, 2rem); line-height: 1.2; letter-spacing: -.
     display: grid;
     padding: 10px 18px 16px;
     gap: 0;
-    background: black;
+    background: rgb(0 0 0 / 92%);
+    backdrop-filter: blur(20px);
     border-radius: 0 0 22px 22px;
   }
   header:has(.expanded) { border-radius: 0; }
