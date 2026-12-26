@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import PortfolioSections from "./PortfolioSections";
 import BrandMark from "./BrandMark";
 import ContactBento from "./ContactBento";
@@ -10,14 +10,43 @@ import useSmoothScroll from "./useSmoothScroll";
 const email = "prathamjii36@gmail.com";
 const lead = "Edits worth ";
 const highlight = "watching twice.";
+const description = "I edit brand films and ads, from the first cut to the final mix.";
 
-function revealLetters(text: string, offset = 0) {
-  return Array.from(text, (letter, index) =>
-    letter === " " ? letter : (
-      <span key={index} className="hero-letter" style={{ animationDelay: `${(offset + index) * 50}ms` }}>
-        {letter}
+function Headline() {
+  const title = <>{lead}<span className="cut-highlight">{highlight}<i /></span></>;
+
+  return (
+    <h1 aria-label={lead + highlight} className="hero-title text-foreground text-[clamp(1.5rem,2.5vw,2.25rem)] mt-8 leading-tight tracking-tight text-balance mx-auto">
+      <span className="hero-glow" aria-hidden="true"><span>{title}</span></span>
+      <span className="hero-ink" aria-hidden="true">{title}</span>
+    </h1>
+  );
+}
+
+function HeroDescription() {
+  return (
+    <p className="mt-3 text-balance text-sm sm:text-base tracking-tight text-muted-foreground">
+      <span className="sr-only select-none">{description}</span>
+      <span aria-hidden="true">
+        {Array.from(description.matchAll(/\S+/g), ({ 0: word, index }) => (
+          <Fragment key={index}>
+            {index > 0 && " "}
+            <span className="whitespace-nowrap">
+              {Array.from(word, (letter, i) => (
+                <span
+                  key={i}
+                  className="hero-letter"
+                  data-letter={letter}
+                  style={{ animationDelay: `${450 + (index + i) * 50}ms` }}
+                >
+                  <span>{letter}</span>
+                </span>
+              ))}
+            </span>
+          </Fragment>
+        ))}
       </span>
-    )
+    </p>
   );
 }
 
@@ -146,15 +175,8 @@ export default function HeroSection({ copyrightYear }: { copyrightYear: string }
               </svg>
             </span>
           </a>
-          <h1 aria-label={lead + highlight} className="max-w-5xl text-[clamp(1.5rem,2.5vw,2.25rem)] mt-8 leading-tight tracking-tight text-balance mx-auto">
-            <span className="text-foreground" aria-hidden="true">
-              {revealLetters(lead)}
-              <span className="cut-highlight">{revealLetters(highlight, lead.length)}<i /></span>
-            </span>
-          </h1>
-          <p className="mt-3 text-balance text-sm sm:text-base tracking-tight text-muted-foreground animate-hero-lead">
-            I edit brand films and ads, from the first cut to the final mix.
-          </p>
+          <Headline />
+          <HeroDescription />
           <div className="actions animate-hero-cta">
             <button onClick={watch}>
               <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 3q0-2 2-1l12 7q2 1 0 2L6 18q-2 1-2-1Z" /></svg>

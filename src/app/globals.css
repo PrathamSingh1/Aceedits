@@ -11,7 +11,6 @@
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  --animate-hero-lead: hero-enter 550ms var(--ease-out) both;
   --animate-hero-support: hero-enter 500ms var(--ease-out) 70ms both;
   --animate-hero-cta: hero-enter 450ms var(--ease-out) 120ms both;
   --animate-hero-fade: hero-fade 400ms var(--ease-out) both;
@@ -258,13 +257,80 @@ nav a { display: flex; gap: 6px; align-items: center; padding-block: 10px; trans
 @media (max-width: 360px) {
   .eyebrow { gap: 7px; padding-inline: 9px; font-size: 12px; }
 }
-@keyframes hero-letter-reveal {
-  from { opacity: 0; filter: blur(6px); }
-  to { opacity: 1; filter: blur(0); }
+.hero-title {
+  display: grid;
+  width: fit-content;
+}
+.hero-title > span { grid-area: 1 / 1; }
+.hero-glow { display: none; }
+
+/* The blurred copy is uncovered first. A softer edge brings the same text into focus. */
+@keyframes hero-focus {
+  0%, 100% {
+    visibility: visible;
+    mask-image: var(--focus-mask);
+    mask-size: 210% 100%;
+  }
+  from { mask-position: 100% 0; }
+  to { mask-position: 0 0; }
+}
+@keyframes hero-sweep {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* The outgoing and incoming letters rotate around the same horizontal axis. */
+@keyframes letter-up {
+  0% { transform: rotateX(0); opacity: 1; filter: blur(0); }
+  12.5% { transform: rotateX(5deg); opacity: 1; filter: blur(0); }
+  25% { transform: rotateX(28deg); opacity: .6; filter: blur(.05em); }
+  37.5% { transform: rotateX(54deg); opacity: .3; filter: blur(.075em); }
+  60%, 100% { transform: rotateX(90deg); opacity: 0; filter: blur(.1em); }
+}
+@keyframes letter-in {
+  0%, 35% { transform: rotateX(-90deg); opacity: 0; filter: blur(.1em); }
+  50% { transform: rotateX(-48deg); opacity: .2; filter: blur(.075em); }
+  62.5% { transform: rotateX(-22deg); opacity: .5; filter: blur(.05em); }
+  75% { transform: rotateX(-8deg); opacity: .8; filter: blur(.025em); }
+  100% { transform: rotateX(0); opacity: 1; filter: blur(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-letter { animation: hero-letter-reveal 600ms var(--ease-out) backwards; }
-  .cut-highlight { animation: hero-fade 600ms var(--ease-out) 500ms backwards; }
+  .hero-title { --focus-duration: 1650ms; }
+  .hero-glow {
+    display: block;
+    filter: blur(.42em) brightness(1.4);
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-ink, .hero-glow > span {
+    display: block;
+    /* Leave room for the four corner handles outside the text box. */
+    margin: -.18em;
+    padding: .18em;
+    --focus-mask: linear-gradient(to right, black 47.62%, transparent 52.38%);
+    animation: hero-focus var(--focus-duration) linear(0, .18 22%, .5 52%, .8 78%, 1) backwards;
+  }
+  .hero-glow > span {
+    visibility: hidden;
+    --focus-mask: linear-gradient(to right, transparent 47.62%, black 52.38%);
+    animation-name: hero-focus, hero-sweep;
+    animation-duration: var(--focus-duration), 1260ms;
+  }
+  .hero-letter { display: inline-block; position: relative; }
+  .hero-letter::before, .hero-letter > span {
+    display: inline-block;
+    transform-origin: center center -.3em;
+    animation: letter-in 400ms linear backwards;
+    animation-delay: inherit;
+  }
+  .hero-letter::before {
+    content: attr(data-letter);
+    position: absolute;
+    inset: 0;
+    animation-name: letter-up;
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 .cut-highlight {
   position: relative;
